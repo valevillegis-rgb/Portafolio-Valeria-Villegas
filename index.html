@@ -362,6 +362,24 @@ img.contain { object-fit: contain !important; background: #FFFFFF; }
 .cc figcaption { font: 400 clamp(1.15rem, 1.8vw, 1.5rem)/1.05 var(--f-display); text-transform: uppercase; color: var(--ink); padding: 2px 6px 6px; }
 @media (max-width: 860px) { .cc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .cc-grid { grid-template-columns: minmax(0, 1fr); max-width: 340px; margin-inline: auto; } }
+.items--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pillars--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.h3-pink { color: var(--bubble) !important; }
+.block.block--pink, .block.block--pastel { color: var(--ink); }
+.block--pink ul li, .block--pastel ul li { color: var(--ink); }
+.block--pink ul li::before, .block--pastel ul li::before { background: var(--ink); }
+.block ul li { position: relative; padding-left: 18px; font-size: .99rem; }
+.block ul li + li { margin-top: 10px; }
+.block ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.stag { justify-self: start; padding: .25em .8em; border-radius: 999px; font: 500 .72rem/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.status--0 .stag { background: var(--bubble); }
+.status--1 .stag { background: var(--pastel); }
+.status--2 .stag { background: transparent; color: var(--bone); border: 1.5px dashed var(--muted); }
+.mnum { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--bubble); color: var(--ink); font: 400 1.1rem/1 var(--f-display); }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; border-top: 2px solid var(--ink); padding-top: 16px; }
+.skills span { padding: .35em .85em; border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: .92rem; }
+@media (max-width: 1000px) { .items--3, .pillars--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .items--3, .pillars--3 { grid-template-columns: minmax(0, 1fr); } }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 30px); background: var(--bubble); color: var(--ink); padding: .7em 1.2em; border-radius: 999px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 60; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 </style>
@@ -544,38 +562,70 @@ var IMG = { lp_qr: "data:image/webp;base64,UklGRnz/BABXRUJQVlA4IHD/BACwvAydASpMB
 var CASES = [
   {
     id: "lo-que-permanece",
+    v2: true,
     title: "Lo que permanece",
     kicker: "Colombia a través de sus marcas",
-    read: "Una experiencia digital que convierte las marcas cotidianas colombianas en un archivo de memoria colectiva.",
-    tags: ["Concepto", "Experiencia digital", "Investigación", "Narrativa"],
-    role: "Investigación, conceptualización y desarrollo completo del producto",
-    format: "Plataforma web interactiva",
+    read: "Un producto digital que convierte el reconocimiento publicitario en una experiencia de exploración cultural.",
+    tags: ["Investigación", "Estrategia de marca", "Producto digital", "Experiencia", "Modelo de negocio"],
+    role: "Investigación, conceptualización, dirección creativa, desarrollo del producto y planteamiento del modelo de negocio",
+    format: "Archivo digital interactivo, publicado y en crecimiento",
     cover: { img: "logo", contain: true, alt: "Logo de Lo que permanece: silueta del mapa de Colombia junto al nombre del proyecto" },
-    reto: {
-      was: "Hay marcas que dejaron de ser solo productos: un Chocoramo después del colegio, la nevera iluminada de la tienda de barrio, un jingle que todavía se sabe de memoria. Millones de colombianos las reconocen sin que nadie se las explique, pero ese reconocimiento casi nunca se piensa como parte de la identidad cultural ni de la marca país.",
-      solve: "Llevar una idea que nació en la investigación, la memoria que no se dice pero se reconoce, a un escenario de comunicación que la gente pueda recorrer y sentir como propio."
+    opp: {
+      was: "Vivimos rodeados de marcas, empaques, personajes, jingles y comerciales que terminan siendo parte de nuestra vida. Muchos permanecen en la memoria aunque olvidemos la campaña que los originó. Ese valor cultural existe, pero está disperso entre archivos, campañas antiguas y recuerdos que dejaron de circular.",
+      solve: "Crear un espacio donde ese patrimonio publicitario se organice, se contextualice y vuelva a conectar con las personas, y donde las marcas puedan participar desde su historia."
+    },
+    research: {
+      lead: "El proyecto nace de la investigación-creación Iconicidad Identitaria: cómo productos, marcas y piezas publicitarias trascienden su función comercial y se vuelven referentes de reconocimiento e identidad.",
+      finding: "La publicidad permanece fragmentada en la memoria: olvidamos la campaña completa, pero conservamos un color, una frase, una melodía, un empaque o una sensación.",
+      axes: ["Publicidad y cultura", "Marcas e identidad", "Consumo y cotidianidad", "Reconocimiento y memoria", "Repetición y significados compartidos", "Experiencia individual y reconocimiento colectivo"],
+      insights: [
+        ["Las marcas son cultura cotidiana", "Su presencia repetida puede convertirlas en referentes de reconocimiento e identidad."],
+        ["Los productos detonan recuerdos", "Un objeto cotidiano conecta con una época, un lugar o una persona."],
+        ["Reconocer invita a participar", "Encontrar un referente familiar motiva a explorar, comparar y aportar."],
+        ["La memoria individual se conecta", "Participar revela coincidencias y diferencias, sin asumir que todos recordamos lo mismo."],
+        ["La historia de una marca es contenido", "Sus campañas y su trayectoria pueden ser relevantes para nuevas audiencias."],
+        ["El archivo puede volverse experiencia", "El material histórico de las marcas encuentra un nuevo lugar en lo digital."]
+      ]
     },
     concepto: {
-      idea: "La identidad colombiana también habita en las cosas pequeñas que millones de personas reconocen sin necesidad de explicación.",
-      text: "La base es la iconicidad identitaria: la capacidad de una marca, un producto o un símbolo de ser reconocido al instante y de representar a un grupo. A partir de ahí, la casa colombiana se volvió el universo del proyecto, y una sola pregunta lo organiza todo: ¿qué permanece?",
-      pillars: [["Reconocimiento", "Lo que se identifica sin explicación: logos, colores, nombres y empaques."], ["Memoria", "La repetición convierte productos, comerciales, jingles, objetos cotidianos en recuerdos culturales."], ["Pertenencia", "Espacios y marcas compartidas que generan sensación de comunidad."], ["Nostalgia", "Emociones ligadas a momentos y rituales de la vida colombiana."]]
+      idea: "¿Qué permanece de las marcas, los productos y la publicidad en nuestra vida cotidiana?",
+      text: "La respuesta tomó forma en una Casa Colombiana: un lugar familiar donde los objetos, los productos y los recuerdos se encuentran. El reconocimiento de marca deja de ser un dato y se vuelve una exploración.",
+      pillars: [["Universo", "La Casa Colombiana como espacio narrativo para recorrer la cotidianidad."], ["Detonantes", "Marcas, productos, objetos, campañas y personajes que activan el reconocimiento."], ["Inteligencia colectiva", "Las historias y asociaciones que las personas aportan al archivo."]]
     },
-    proceso: {
-      exp: ["Una primera versión física: una experiencia inmersiva e itinerante en una casa colombiana expandida, con tienda de barrio, sala, fonda, cocina, comedor, patio y mesa del café.", "Un mapa sensorial de la memoria cotidiana: lo que se ve, se oye, se huele, se toca y se saborea.", "Referentes de exploración digital con mundos ilustrados y puntos de interés para descubrir."],
-      crit: ["No es un catálogo de marcas: es una experiencia narrativa basada en la memoria.", "La marca es el contenido y la experiencia es el producto.", "Estética de archivo, álbum familiar y collage, lejos del cliché turístico y del look corporativo.", "Ante la duda, la claridad del recorrido pesa más que lo espectacular."],
-      dec: ["Pasar de lo físico a lo digital: la casa se convierte en la interfaz.", "Reducir la casa a cuatro espacios con sentido propio: Sala, Cocina, Tienda y Fonda.", "Contar cada marca en tres tiempos: antes, ahora y qué permanece.", "Dejar que el visitante se lleve algo suyo: su colección y su postal.", "Diseñar una experiencia de activación en sitio para conectar con el público."]
+    product: {
+      lead: "De la investigación a un producto con identidad propia: una ruta creativa que convierte un concepto en una experiencia navegable.",
+      dec: ["Pasar de una casa física e itinerante a una casa digital: la casa se vuelve la interfaz.", "Organizar el archivo por espacios de la cotidianidad, empezando por Sala, Cocina, Tienda y Fonda.", "Contar cada referente entre el antes, el ahora y lo que permanece.", "Darle al usuario un papel activo: guardar, recordar y contar su propia historia.", "Una estética de archivo, álbum familiar y collage, lejos del cliché turístico."],
+      status: [
+        ["Publicado", ["La casa ilustrada y navegable", "Piezas con línea de tiempo y comparación antes y ahora", "Mi colección para guardar recuerdos", "Cuenta tu historia e Historias de la gente", "Trivia ¿Te la sabes?"]],
+        ["En desarrollo", ["Más marcas y piezas en cada espacio", "Hacer mi mercado", "Postal personalizada"]],
+        ["Proyección", ["Nuevos espacios: comedor y patio", "Contenidos aportados por marcas aliadas", "Testeo con usuarios para ajustar navegación y comprensión"]]
+      ],
+      verbs: ["Explorar", "Reconocer", "Descubrir", "Participar", "Apropiarse", "Recordar"],
+      moments: [["Expectativa", "Generar curiosidad antes del lanzamiento."], ["Interacción", "Facilitar el primer acercamiento al archivo, como el tabloide con QR."], ["Permanencia", "Extender la relación después de la visita, con postales y recuerdos."]]
+    },
+    value: {
+      people: ["Encuentran sus propios referentes en un espacio familiar.", "Recorren la historia de marcas y productos de forma interactiva.", "Guardan lo que los conecta y cuentan su propia historia.", "Descubren coincidencias con los recuerdos de otras personas."],
+      brands: ["Recuperan y contextualizan elementos de su trayectoria.", "Participan en una conversación cultural desde su historia.", "Construyen reconocimiento más allá del momento de compra.", "Conectan con distintas generaciones a través de la experiencia."],
+      give: ["Fotografías históricas", "Empaques y piezas gráficas", "Campañas y comerciales", "Jingles y sonidos", "Historias de producto", "Material de archivo"]
+    },
+    business: {
+      lead: "Un modelo pensado desde el valor compartido entre marcas, audiencias y contenidos.",
+      streams: [["Pauta publicitaria", "Espacios comerciales para marcas que quieran estar presentes en el universo digital, integrados a la experiencia sin interrumpir la exploración."], ["Alianzas con marcas", "Colaboraciones con marcas que aporten material histórico, publicitario y cultural para crear contenidos especiales, historias de marca y espacios de participación."]],
+      note: "Es una propuesta de modelo de negocio: todavía no hay acuerdos comerciales ni ingresos."
     },
     resultado: {
-      intro: "Lo que permanece es una web publicada y en crecimiento: un archivo que se recorre como una casa.",
-      items: [["La casa", "Una ilustración navegable con cuatro espacios. Al entrar a cada uno, la vista se acerca y aparecen las piezas para explorar."], ["Fichas de marca", "Cada pieza abre su historia en tres momentos: antes, ahora y qué permanece."], ["Experiencia personal", "Mi colección, Hacer mi mercado y una postal personalizada para guardar."], ["Visión para marcas", "Cada marca puede habitar un espacio de la casa e integrarse al recorrido como parte de la memoria."]],
+      intro: "Lo que permanece es un prototipo funcional publicado en la web: un archivo que se recorre como una casa y que crece con cada marca y cada historia.",
+      items: [["La casa", "Una ilustración navegable. Al entrar a cada espacio, la vista se acerca y aparecen las piezas para explorar."], ["Piezas de archivo", "Líneas de tiempo, comparaciones entre el antes y el ahora, y preguntas que invitan a recordar."], ["Participación", "Mi colección, el formulario Cuenta tu historia, Historias de la gente y la trivia ¿Te la sabes?"], ["Activación", "Un tabloide con QR en clave de tienda de barrio para llevar a las personas al archivo."]],
       pieces: [
         { title: "Tabloide con QR", image: { img: "lp_qr", tall: true, alt: "Tabloide de Lo que permanece: Si no tiene menuda, también tenemos QR. Hoy no fiamos, mañana tampoco, con un código QR y la ilustración de una tienda de barrio colombiana" } }
       ],
-      links: [["Entrar a Lo que permanece", "https://valevillegis-rgb.github.io/Lo-que-permanece-Colombia-a-traves-de-sus-marcas/"], ["Ver el dossier conceptual", "https://canva.link/xeoua03u4pvcwp9"]]
+      links: [["Entrar a Lo que permanece", "https://valevillegis-rgb.github.io/Lo-que-permanece-Colombia-a-traves-de-sus-marcas/"], ["Ver el dossier conceptual", "https://canva.link/xeoua03u4pvcwp9"]],
+      next: "Siguiente etapa: testear el prototipo para observar cómo las personas lo comprenden, lo recorren y lo usan, y ajustar la experiencia."
     },
     cierre: {
-      shows: "Puedo llevar una idea desde la investigación hasta un producto que la gente recorre.",
-      learn: "Un concepto fuerte necesita una experiencia igual de clara: cada decisión de contenido, escritura, interacción y diseño tiene que responder a la idea central, y entenderse sin que yo esté al lado explicándola."
+      shows: "Puedo identificar una oportunidad, construir un concepto, convertirlo en un producto y pensar en cómo se sostiene.",
+      learn: "Las marcas también construyen significados. Comunicar desde ahí exige unir investigación, cultura, experiencia digital y visión comercial en una sola propuesta.",
+      skills: ["Investigación de fenómenos culturales", "Pensamiento estratégico", "Estrategia de marca", "Conceptualización creativa", "Dirección de arte", "Narrativas de marca", "Comunicación digital", "Diseño de experiencias", "Relaciones Públicas", "Producto digital", "Modelo de negocio", "Prototipado"]
     }
   },
   {
@@ -729,9 +779,61 @@ document.querySelectorAll('[data-glyph]').forEach(function (el) { var g = G[el.g
 
   var STEPS = [["reto", "Contexto y reto"], ["concepto", "Concepto"], ["proceso", "Proceso"], ["resultado", "Resultado"], ["cierre", "Cierre"]];
 
+  function head(c) {
+    var h = '<section class="cv-head"><div class="wrap">';
+    h += '<a class="back" href="#proyectos">← Todos los proyectos</a>';
+    h += '<p class="label cv-kicker">' + c.kicker + '</p>';
+    h += '<h1 class="bw-case">' + bubble(c.title) + '</h1>';
+    h += '<p class="cv-read">' + c.read + '</p>';
+    h += tags(c.tags);
+    h += '<dl class="cv-meta"><div><dt class="label">Mi rol</dt><dd>' + c.role + '</dd></div><div><dt class="label">Formato</dt><dd>' + c.format + '</dd></div></dl>';
+    h += '<figure class="cv-cover">' + media(c.cover) + '</figure>';
+    return h + '</div></section>';
+  }
+  function renderV2(c, idx) {
+    var next = CASES[(idx + 1) % CASES.length];
+    var S = [["oportunidad", "Oportunidad"], ["investigacion", "Investigación"], ["concepto", "Concepto"], ["producto", "Producto"], ["valor", "Valor"], ["negocio", "Modelo de negocio"], ["resultado", "Resultado"], ["cierre", "Cierre"]];
+    var n = function (i) { return '0' + (i + 1) + ' · ' + S[i][1]; };
+    var sec = function (i, title, body) { return '<section class="step" id="' + c.id + '-' + S[i][0] + '"><p class="label step-n">' + n(i) + '</p>' + (title ? '<h2>' + title + '</h2>' : '') + body + '</section>'; };
+    var h = head(c);
+    h += '<div class="wrap cv-body"><nav class="rail" aria-label="Secuencia del proyecto">';
+    S.forEach(function (s, i) { h += '<button type="button" data-step="' + c.id + '-' + s[0] + '"><span>0' + (i + 1) + '</span>' + s[1] + '</button>'; });
+    h += '</nav><div>';
+
+    h += '<section class="step" id="' + c.id + '-oportunidad"><p class="label step-n">' + n(0) + '</p><div class="duo"><div class="reto-left"><h2>Qué oportunidad identifiqué</h2><p>' + c.opp.was + '</p></div><div class="block block--pastel"><p class="label">Qué había que resolver</p><p class="big">' + c.opp.solve + '</p></div></div></section>';
+
+    var R = c.research;
+    h += sec(1, 'Qué descubrí', '<p class="lead">' + R.lead + '</p><div class="block block--pink idea"><span class="sticker s-pastel">Hallazgo</span><p>' + R.finding + '</p></div><div><p class="label muted" style="margin-bottom:10px">Relaciones exploradas</p><div class="chips chips--quiet">' + R.axes.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('') + '</div></div><div><p class="label muted" style="margin-bottom:10px">Insights estratégicos</p><div class="items items--3">' + R.insights.map(function (x) { return '<div class="block block--dark"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('') + '</div></div>');
+
+    var k = c.concepto;
+    h += sec(2, 'El concepto', '<div class="block block--pink idea"><span class="sticker s-pastel">Pregunta</span><p>' + k.idea + '</p></div><p class="lead">' + k.text + '</p><div class="pillars pillars--3">' + k.pillars.map(function (p) { return '<div class="block block--dark"><h3>' + p[0] + '</h3><p>' + p[1] + '</p></div>'; }).join('') + '</div>');
+
+    var P = c.product;
+    var stat = '<div class="trio status">' + P.status.map(function (col, i) { return '<div class="block block--dark status--' + i + '"><span class="stag">' + col[0] + '</span>' + list(col[1]) + '</div>'; }).join('') + '</div>';
+    h += sec(3, 'Cómo lo convertí en producto', '<p class="lead">' + P.lead + '</p><div class="block block--dark"><h3 class="h3-pink">Decisiones clave</h3>' + list(P.dec) + '</div><div><p class="label muted" style="margin-bottom:10px">Qué existe hoy y qué viene</p>' + stat + '</div><div><p class="label muted" style="margin-bottom:10px">La experiencia propone</p><div class="chips">' + P.verbs.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('') + '</div></div><div><p class="label muted" style="margin-bottom:10px">Experiencia de lanzamiento · Relaciones Públicas</p><div class="trio">' + P.moments.map(function (m, i) { return '<div class="block block--dark"><span class="mnum">' + (i + 1) + '</span><h3>' + m[0] + '</h3><p class="muted">' + m[1] + '</p></div>'; }).join('') + '</div></div>');
+
+    var V = c.value;
+    h += sec(4, 'Qué valor genera', '<div class="duo"><div class="block block--pastel"><p class="label">Para las personas</p>' + list(V.people) + '</div><div class="block block--pink"><p class="label">Para las marcas</p>' + list(V.brands) + '</div></div><div><p class="label muted" style="margin-bottom:10px">Lo que las marcas podrían aportar al archivo</p><div class="chips chips--quiet">' + V.give.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('') + '</div></div>');
+
+    var B = c.business;
+    h += sec(5, 'Cómo podría sostenerse', '<p class="lead">' + B.lead + '</p><div class="duo">' + B.streams.map(function (x, i) { return '<div class="block block--dark biz"><span class="mnum">' + (i + 1) + '</span><h3 class="h3-pink">' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('') + '</div><p class="link-note">' + B.note + '</p>');
+
+    var r = c.resultado;
+    var rb = '<p class="lead">' + r.intro + '</p><div class="items">' + r.items.map(function (it) { return '<div class="block block--dark"><h3>' + it[0] + '</h3><p>' + it[1] + '</p></div>'; }).join('') + '</div>';
+    (r.pieces || []).forEach(function (pc) { rb += '<div class="piece"><div class="piece__head"><h3>' + pc.title + '</h3>' + (pc.text ? '<p>' + pc.text + '</p>' : '') + '</div>' + (pc.image ? '<figure class="piece__img' + (pc.image.tall ? ' piece__img--tall' : '') + '">' + media(pc.image) + '</figure>' : '') + '</div>'; });
+    rb += '<div class="links">' + r.links.map(function (l, i) { return '<a class="btn' + (i === 0 ? ' btn--pink' : '') + '" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + ' ↗</a>'; }).join('') + '</div>';
+    if (r.next) rb += '<p class="link-note">' + r.next + '</p>';
+    h += sec(6, 'El producto hoy', rb);
+
+    h += '<section class="step" id="' + c.id + '-cierre"><p class="label step-n">' + n(7) + '</p><div class="close"><p class="label">Qué demuestra de mí</p><p class="big">' + c.cierre.shows + '</p><p class="learn">' + c.cierre.learn + '</p><div class="skills">' + c.cierre.skills.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div></div>';
+    h += '<a class="next" href="#' + next.id + '"><span><span class="label muted">Siguiente proyecto</span><br><strong>' + next.title + '</strong></span><span class="btn btn--pink">Ver →</span></a></section>';
+    return h + '</div></div>';
+  }
+
   function render(c, idx) {
     var next = CASES[(idx + 1) % CASES.length];
     var h = '';
+    if (c.v2) return renderV2(c, idx);
     h += '<section class="cv-head"><div class="wrap">';
     h += '<a class="back" href="#proyectos">← Todos los proyectos</a>';
     h += '<p class="label cv-kicker">' + c.kicker + '</p>';
