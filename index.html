@@ -611,8 +611,7 @@ var CASES = [
     },
     business: {
       lead: "Un modelo pensado desde el valor compartido entre marcas, audiencias y contenidos.",
-      streams: [["Pauta publicitaria", "Espacios comerciales para marcas que quieran estar presentes en el universo digital, integrados a la experiencia sin interrumpir la exploración."], ["Alianzas con marcas", "Colaboraciones con marcas que aporten material histórico, publicitario y cultural para crear contenidos especiales, historias de marca y espacios de participación."]],
-      note: "Es una propuesta de modelo de negocio: todavía no hay acuerdos comerciales ni ingresos."
+      streams: [["Pauta publicitaria", "Espacios comerciales para marcas que quieran estar presentes en el universo digital, integrados a la experiencia sin interrumpir la exploración."], ["Alianzas con marcas", "Colaboraciones con marcas que aporten material histórico, publicitario y cultural para crear contenidos especiales, historias de marca y espacios de participación."]]
     },
     resultado: {
       intro: "Lo que permanece es un prototipo funcional publicado en la web: un archivo que se recorre como una casa y que crece con cada marca y cada historia.",
@@ -816,7 +815,7 @@ document.querySelectorAll('[data-glyph]').forEach(function (el) { var g = G[el.g
     h += sec(4, 'Qué valor genera', '<div class="duo"><div class="block block--pastel"><p class="label">Para las personas</p>' + list(V.people) + '</div><div class="block block--pink"><p class="label">Para las marcas</p>' + list(V.brands) + '</div></div><div><p class="label muted" style="margin-bottom:10px">Lo que las marcas podrían aportar al archivo</p><div class="chips chips--quiet">' + V.give.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('') + '</div></div>');
 
     var B = c.business;
-    h += sec(5, 'Cómo podría sostenerse', '<p class="lead">' + B.lead + '</p><div class="duo">' + B.streams.map(function (x, i) { return '<div class="block block--dark biz"><span class="mnum">' + (i + 1) + '</span><h3 class="h3-pink">' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('') + '</div><p class="link-note">' + B.note + '</p>');
+    h += sec(5, 'Cómo podría sostenerse', '<p class="lead">' + B.lead + '</p><div class="duo">' + B.streams.map(function (x, i) { return '<div class="block block--dark biz"><span class="mnum">' + (i + 1) + '</span><h3 class="h3-pink">' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('') + '</div>' + (B.note ? '<p class="link-note">' + B.note + '</p>' : ''));
 
     var r = c.resultado;
     var rb = '<p class="lead">' + r.intro + '</p><div class="items">' + r.items.map(function (it) { return '<div class="block block--dark"><h3>' + it[0] + '</h3><p>' + it[1] + '</p></div>'; }).join('') + '</div>';
