@@ -810,7 +810,7 @@ document.querySelectorAll('[data-glyph]').forEach(function (el) { var g = G[el.g
   }
   function renderV2(c, idx) {
     var next = CASES[(idx + 1) % CASES.length];
-    var S = [["oportunidad", "Oportunidad"], ["investigacion", "Investigación"], ["concepto", "Concepto"], ["producto", "Producto"], ["valor", "Valor"], ["negocio", "Negocio"], ["resultado", "Resultado"], ["cierre", "Cierre"]];
+    var S = [["oportunidad", "Oportunidad"], ["investigacion", "Investigación"], ["concepto", "Concepto"], ["producto", "Producto"], ["valor", "Valor"], ["negocio", "Negocio"], ["cierre", "Cierre"]];
     var n = function (i) { return '0' + (i + 1) + ' · ' + S[i][1]; };
     var sec = function (i, title, body) { return '<section class="step" id="' + c.id + '-' + S[i][0] + '"><p class="label step-n">' + n(i) + '</p>' + (title ? '<h2>' + title + '</h2>' : '') + body + '</section>'; };
     var h = head(c);
@@ -826,9 +826,12 @@ document.querySelectorAll('[data-glyph]').forEach(function (el) { var g = G[el.g
     var k = c.concepto;
     h += sec(2, 'El concepto', '<div class="block block--pink idea"><span class="sticker s-pastel">Pregunta</span><p>' + k.idea + '</p></div><p class="lead">' + k.text + '</p><div class="pillars pillars--3">' + k.pillars.map(function (p) { return '<div class="block block--dark"><h3>' + p[0] + '</h3><p>' + p[1] + '</p></div>'; }).join('') + '</div>');
 
+    var r = c.resultado, rx = '';
+    (r.pieces || []).forEach(function (pc) { rx += '<div class="piece"><div class="piece__head"><h3>' + pc.title + '</h3>' + (pc.text ? '<p>' + pc.text + '</p>' : '') + '</div>' + (pc.image ? '<figure class="piece__img' + (pc.image.tall ? ' piece__img--tall' : '') + '">' + media(pc.image) + '</figure>' : '') + '</div>'; });
+    rx += '<div class="links">' + r.links.map(function (l, i) { return '<a class="btn' + (i === 0 ? ' btn--pink' : '') + '" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + ' ↗</a>'; }).join('') + '</div>';
     var P = c.product;
     var stat = '<div class="trio status">' + P.status.map(function (col, i) { return '<div class="block block--dark status--' + i + '"><span class="stag">' + col[0] + '</span>' + list(col[1]) + '</div>'; }).join('') + '</div>';
-    h += sec(3, 'Cómo lo convertí en producto', '<p class="lead">' + P.lead + '</p><div class="block block--dark"><h3 class="h3-pink">Decisiones clave</h3>' + list(P.dec) + '</div><div><p class="label muted" style="margin-bottom:10px">La experiencia propone</p><div class="chips">' + P.verbs.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('') + '</div></div><div><p class="label muted" style="margin-bottom:10px">Experiencia de lanzamiento · Relaciones Públicas</p><div class="trio">' + P.moments.map(function (m, i) { return '<div class="block block--dark"><span class="mnum">' + (i + 1) + '</span><h3>' + m[0] + '</h3><p class="muted">' + m[1] + '</p></div>'; }).join('') + '</div></div>');
+    h += sec(3, 'Cómo lo convertí en producto', '<p class="lead">' + P.lead + '</p><div class="block block--dark"><h3 class="h3-pink">Decisiones clave</h3>' + list(P.dec) + '</div><div><p class="label muted" style="margin-bottom:10px">La experiencia propone</p><div class="chips">' + P.verbs.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('') + '</div></div><div><p class="label muted" style="margin-bottom:10px">Experiencia de lanzamiento · Relaciones Públicas</p><div class="trio">' + P.moments.map(function (m, i) { return '<div class="block block--dark"><span class="mnum">' + (i + 1) + '</span><h3>' + m[0] + '</h3><p class="muted">' + m[1] + '</p></div>'; }).join('') + '</div></div>' + rx);
 
     var V = c.value;
     h += sec(4, 'Oportunidad estratégica y valor para las marcas', '<div class="block block--pink idea"><span class="sticker s-pastel">Para las marcas</span><p>' + V.headline + '</p></div>' + V.paras.map(function (x, i) { return '<p class="' + (i === 0 ? 'lead' : 'para') + '">' + x + '</p>'; }).join('') + '<div><p class="label muted" style="margin-bottom:10px">Qué oportunidades representa para las marcas</p><div class="items items--3 opps">' + V.opps.map(function (x, i) { return '<div class="block block--dark"><span class="mnum">' + (i + 1) + '</span><h3 class="h3-pink">' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('') + '</div></div><div class="duo"><div class="block block--pastel"><p class="label">Y para las personas</p>' + list(V.people) + '</div><div class="block block--dark"><p class="label muted">Lo que las marcas podrían aportar al archivo</p><div class="chips chips--quiet">' + V.give.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('') + '</div></div></div>');
@@ -836,14 +839,8 @@ document.querySelectorAll('[data-glyph]').forEach(function (el) { var g = G[el.g
     var B = c.business;
     h += sec(5, 'Una oportunidad de negocio', '<p class="lead">' + B.lead + '</p><div class="duo">' + B.streams.map(function (x, i) { return '<div class="block block--dark biz"><span class="mnum">' + (i + 1) + '</span><h3 class="h3-pink">' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('') + '</div><div class="block block--pastel idea"><span class="sticker s-pink">El valor que propone</span><p class="para">' + B.valueText + '</p><p>' + B.quote + '</p></div>');
 
-    var r = c.resultado;
-    var rb = '<p class="lead">' + r.intro + '</p><div class="items">' + r.items.map(function (it) { return '<div class="block block--dark"><h3>' + it[0] + '</h3><p>' + it[1] + '</p></div>'; }).join('') + '</div>';
-    (r.pieces || []).forEach(function (pc) { rb += '<div class="piece"><div class="piece__head"><h3>' + pc.title + '</h3>' + (pc.text ? '<p>' + pc.text + '</p>' : '') + '</div>' + (pc.image ? '<figure class="piece__img' + (pc.image.tall ? ' piece__img--tall' : '') + '">' + media(pc.image) + '</figure>' : '') + '</div>'; });
-    rb += '<div class="links">' + r.links.map(function (l, i) { return '<a class="btn' + (i === 0 ? ' btn--pink' : '') + '" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + ' ↗</a>'; }).join('') + '</div>';
-    if (r.next) rb += '<p class="link-note">' + r.next + '</p>';
-    h += sec(6, 'El producto hoy', rb);
 
-    h += '<section class="step" id="' + c.id + '-cierre"><p class="label step-n">' + n(7) + '</p><div class="close"><p class="label">Qué demuestra de mí</p><p class="big">' + c.cierre.shows + '</p><p class="learn">' + c.cierre.learn + '</p><div class="skills">' + c.cierre.skills.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div></div>';
+    h += '<section class="step" id="' + c.id + '-cierre"><p class="label step-n">' + n(6) + '</p><div class="close"><p class="label">Qué demuestra de mí</p><p class="big">' + c.cierre.shows + '</p><p class="learn">' + c.cierre.learn + '</p><div class="skills">' + c.cierre.skills.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div></div>';
     h += '<a class="next" href="#' + next.id + '"><span><span class="label muted">Siguiente proyecto</span><br><strong>' + next.title + '</strong></span><span class="btn btn--pink">Ver →</span></a></section>';
     return h + '</div></div>';
   }
