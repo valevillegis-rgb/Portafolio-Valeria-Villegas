@@ -384,6 +384,16 @@ img.contain { object-fit: contain !important; background: #FFFFFF; }
 .skills span { padding: .35em .85em; border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: .92rem; }
 @media (max-width: 1000px) { .items--3, .pillars--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .items--3, .pillars--3 { grid-template-columns: minmax(0, 1fr); } }
+.cvx { padding-bottom: clamp(56px, 8vw, 110px); }
+.cvx .step:first-child { padding-top: 0; border-top: 0; }
+.edu { color: var(--ink); }
+.edu h3 { font: 400 clamp(1.6rem, 3vw, 2.4rem)/1 var(--f-display); text-transform: uppercase; }
+.xlist { display: grid; }
+.xitem { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px clamp(20px, 4vw, 56px); padding: 22px 0; border-top: 1px solid var(--line); }
+.xitem:first-child { border-top: 0; padding-top: 0; }
+.xitem h3 { font: 400 clamp(1.4rem, 2.4vw, 1.9rem)/1.02 var(--f-display); text-transform: uppercase; margin-bottom: 6px; }
+.xitem > p { color: var(--muted); }
+@media (max-width: 760px) { .xitem { grid-template-columns: minmax(0, 1fr); } }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 30px); background: var(--bubble); color: var(--ink); padding: .7em 1.2em; border-radius: 999px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 60; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 </style>
@@ -421,6 +431,7 @@ img.contain { object-fit: contain !important; background: #FFFFFF; }
       <a href="#perfil">Sobre mí</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#contenido">Contenido</a>
+      <a href="#hoja-de-vida">Hoja de vida</a>
       <a class="btn btn--pink btn--sm" href="#contacto">Hablemos</a>
     </nav>
   </div>
@@ -902,9 +913,36 @@ document.querySelectorAll('[data-glyph]').forEach(function (el) { var g = G[el.g
 
   var home = document.getElementById('home');
   var view = document.getElementById('caseview');
+  var CV = {
+    profile: "Estudiante de último semestre de Comunicación Publicitaria, con formación en estrategia, creatividad, investigación, contenidos, medios y relaciones públicas. He desarrollado proyectos académicos de conceptualización, comunicación y producción para diferentes públicos y contextos. Me interesa participar en proyectos donde pueda aportar desde el pensamiento crítico y creativo, la generación de ideas y la comunicación estratégica.",
+    edu: ["Comunicación Publicitaria · Último semestre", "Colegiatura · Medellín", "Agosto 2023 – 2027"],
+    skills: [["Estrategia y comunicación", "Desarrollo de estrategias de comunicación y publicidad, investigación y análisis de públicos y contextos, comunicación interna y relaciones públicas."], ["Creatividad y dirección", "Conceptualización de campañas, dirección creativa, desarrollo de conceptos y narrativas, generación de ideas y desarrollo de propuestas comunicativas."], ["Contenidos y medios", "Planeación de contenidos, redacción para medios, producción audiovisual, comunicación digital y gestión de medios."], ["Herramientas", "Canva (avanzado) y CapCut (avanzado)."]],
+    exp: [["Jóvenes Creadores · Colombiamoda 2026", "Colegiatura · Laboratorio interdisciplinario de creación y comunicación", "Proceso interdisciplinario con estudiantes de diferentes campos de la institución. Mi participación incluyó creación de contenido, estrategia de comunicación, manejo de redes sociales, relaciones públicas, producción de contenidos y cubrimiento en sitio. Me permitió comprender cómo se articulan la estrategia, la creatividad, la producción y la comunicación en un proyecto real."], ["Fashion Radicals", "Pasantía académica", "Desarrollo de benchmarking (análisis comparativo de referentes), estrategia de comunicación y propuesta editorial para Radical Voices, aplicando herramientas de comunicación publicitaria al contexto de la moda."], ["Moda Circular · Inexmoda", "Pasantía académica", "Acercamiento al sector de la moda y a los procesos de circularidad, explorando la relación entre comunicación, sostenibilidad y transformación del sector."], ["Ruta Desarrollo de Marca Consciente", "Semillero", "Investigación, análisis y desarrollo de propuestas relacionadas con la construcción de marcas conscientes y su relación con diferentes contextos."], ["Moda e Intervención Social", "Semillero", "Procesos interdisciplinarios que relacionan comunicación, moda y problemáticas sociales, ampliando la mirada sobre el papel de la comunicación en diferentes contextos."]]
+  };
+  function renderCV() {
+    var h = '<section class="cv-head"><div class="wrap">';
+    h += '<a class="back" href="#inicio">← Volver al inicio</a>';
+    h += '<p class="label cv-kicker">Comunicadora publicitaria</p>';
+    h += '<h1 class="bw-case">' + bubble('Hoja de vida') + '</h1>';
+    h += '<p class="lead" style="max-width:62ch">' + CV.profile + '</p>';
+    h += '<div class="links"><a class="btn btn--pink" href="hoja-de-vida-valeria-villegas.pdf" target="_blank" rel="noopener">Ver hoja de vida en PDF ↗</a><a class="btn" href="#contacto">Hablemos</a></div>';
+    h += '</div></section><div class="wrap cvx">';
+    h += '<section class="step"><p class="label step-n">Formación académica</p><div class="block block--pastel edu"><h3>' + CV.edu[0] + '</h3><p>' + CV.edu[1] + '</p><p class="label">' + CV.edu[2] + '</p></div></section>';
+    h += '<section class="step"><p class="label step-n">Habilidades</p><div class="items">' + CV.skills.map(function (x) { return '<div class="block block--dark"><h3 class="h3-pink">' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('') + '</div></section>';
+    h += '<section class="step"><p class="label step-n">Experiencia académica destacada</p><div class="xlist">' + CV.exp.map(function (x) { return '<article class="xitem"><div><h3>' + x[0] + '</h3><p class="label pink">' + x[1] + '</p></div><p>' + x[2] + '</p></article>'; }).join('') + '</div></section>';
+    return h + '</div>';
+  }
+
   function route() {
     var id = location.hash.slice(1);
     var idx = -1;
+    if (id === 'hoja-de-vida') {
+      view.innerHTML = renderCV();
+      view.hidden = false; home.hidden = true;
+      window.scrollTo(0, 0);
+      document.title = 'Hoja de vida · Valeria Villegas';
+      return;
+    }
     CASES.forEach(function (c, i) { if (c.id === id) idx = i; });
     if (idx > -1) {
       view.innerHTML = render(CASES[idx], idx);
