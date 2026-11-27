@@ -577,6 +577,7 @@ var CASES = [
     research: {
       lead: "El proyecto nace de la investigación-creación Iconicidad Identitaria: cómo productos, marcas y piezas publicitarias trascienden su función comercial y se vuelven referentes de reconocimiento e identidad.",
       finding: "La publicidad permanece fragmentada en la memoria: olvidamos la campaña completa, pero conservamos un color, una frase, una melodía, un empaque o una sensación.",
+      nostalgia: "Ese es el verdadero valor de la publicidad: la que trasciende el instante y permanece 30, 40 o 50 años después en la memoria de las personas. La nostalgia es la prueba de que una marca dejó huella.",
       axes: ["Publicidad y cultura", "Marcas e identidad", "Consumo y cotidianidad", "Reconocimiento y memoria", "Repetición y significados compartidos", "Experiencia individual y reconocimiento colectivo"],
       insights: [
         ["Las marcas son cultura cotidiana", "Su presencia repetida puede convertirlas en referentes de reconocimiento e identidad."],
@@ -619,8 +620,7 @@ var CASES = [
       pieces: [
         { title: "Tabloide con QR", image: { img: "lp_qr", tall: true, alt: "Tabloide de Lo que permanece: Si no tiene menuda, también tenemos QR. Hoy no fiamos, mañana tampoco, con un código QR y la ilustración de una tienda de barrio colombiana" } }
       ],
-      links: [["Entrar a Lo que permanece", "https://valevillegis-rgb.github.io/Lo-que-permanece-Colombia-a-traves-de-sus-marcas/"], ["Ver el dossier conceptual", "https://canva.link/xeoua03u4pvcwp9"]],
-      next: "Siguiente etapa: testear el prototipo para observar cómo las personas lo comprenden, lo recorren y lo usan, y ajustar la experiencia."
+      links: [["Entrar a Lo que permanece", "https://valevillegis-rgb.github.io/Lo-que-permanece-Colombia-a-traves-de-sus-marcas/"], ["Ver el dossier conceptual", "https://canva.link/xeoua03u4pvcwp9"]]
     },
     cierre: {
       shows: "Puedo identificar una oportunidad, construir un concepto, convertirlo en un producto y pensar en cómo se sostiene.",
@@ -803,14 +803,14 @@ document.querySelectorAll('[data-glyph]').forEach(function (el) { var g = G[el.g
     h += '<section class="step" id="' + c.id + '-oportunidad"><p class="label step-n">' + n(0) + '</p><div class="duo"><div class="reto-left"><h2>Qué oportunidad identifiqué</h2><p>' + c.opp.was + '</p></div><div class="block block--pastel"><p class="label">Qué había que resolver</p><p class="big">' + c.opp.solve + '</p></div></div></section>';
 
     var R = c.research;
-    h += sec(1, 'Qué descubrí', '<p class="lead">' + R.lead + '</p><div class="block block--pink idea"><span class="sticker s-pastel">Hallazgo</span><p>' + R.finding + '</p></div><div><p class="label muted" style="margin-bottom:10px">Relaciones exploradas</p><div class="chips chips--quiet">' + R.axes.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('') + '</div></div><div><p class="label muted" style="margin-bottom:10px">Insights estratégicos</p><div class="items items--3">' + R.insights.map(function (x) { return '<div class="block block--dark"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('') + '</div></div>');
+    h += sec(1, 'Qué descubrí', '<p class="lead">' + R.lead + '</p><div class="block block--pink idea"><span class="sticker s-pastel">Hallazgo</span><p>' + R.finding + '</p></div>' + (R.nostalgia ? '<div class="block block--pastel idea"><span class="sticker s-pink">Nostalgia</span><p>' + R.nostalgia + '</p></div>' : '') + '<div><p class="label muted" style="margin-bottom:10px">Relaciones exploradas</p><div class="chips chips--quiet">' + R.axes.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('') + '</div></div><div><p class="label muted" style="margin-bottom:10px">Insights estratégicos</p><div class="items items--3">' + R.insights.map(function (x) { return '<div class="block block--dark"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('') + '</div></div>');
 
     var k = c.concepto;
     h += sec(2, 'El concepto', '<div class="block block--pink idea"><span class="sticker s-pastel">Pregunta</span><p>' + k.idea + '</p></div><p class="lead">' + k.text + '</p><div class="pillars pillars--3">' + k.pillars.map(function (p) { return '<div class="block block--dark"><h3>' + p[0] + '</h3><p>' + p[1] + '</p></div>'; }).join('') + '</div>');
 
     var P = c.product;
     var stat = '<div class="trio status">' + P.status.map(function (col, i) { return '<div class="block block--dark status--' + i + '"><span class="stag">' + col[0] + '</span>' + list(col[1]) + '</div>'; }).join('') + '</div>';
-    h += sec(3, 'Cómo lo convertí en producto', '<p class="lead">' + P.lead + '</p><div class="block block--dark"><h3 class="h3-pink">Decisiones clave</h3>' + list(P.dec) + '</div><div><p class="label muted" style="margin-bottom:10px">Qué existe hoy y qué viene</p>' + stat + '</div><div><p class="label muted" style="margin-bottom:10px">La experiencia propone</p><div class="chips">' + P.verbs.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('') + '</div></div><div><p class="label muted" style="margin-bottom:10px">Experiencia de lanzamiento · Relaciones Públicas</p><div class="trio">' + P.moments.map(function (m, i) { return '<div class="block block--dark"><span class="mnum">' + (i + 1) + '</span><h3>' + m[0] + '</h3><p class="muted">' + m[1] + '</p></div>'; }).join('') + '</div></div>');
+    h += sec(3, 'Cómo lo convertí en producto', '<p class="lead">' + P.lead + '</p><div class="block block--dark"><h3 class="h3-pink">Decisiones clave</h3>' + list(P.dec) + '</div><div><p class="label muted" style="margin-bottom:10px">La experiencia propone</p><div class="chips">' + P.verbs.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('') + '</div></div><div><p class="label muted" style="margin-bottom:10px">Experiencia de lanzamiento · Relaciones Públicas</p><div class="trio">' + P.moments.map(function (m, i) { return '<div class="block block--dark"><span class="mnum">' + (i + 1) + '</span><h3>' + m[0] + '</h3><p class="muted">' + m[1] + '</p></div>'; }).join('') + '</div></div>');
 
     var V = c.value;
     h += sec(4, 'Qué valor genera', '<div class="duo"><div class="block block--pastel"><p class="label">Para las personas</p>' + list(V.people) + '</div><div class="block block--pink"><p class="label">Para las marcas</p>' + list(V.brands) + '</div></div><div><p class="label muted" style="margin-bottom:10px">Lo que las marcas podrían aportar al archivo</p><div class="chips chips--quiet">' + V.give.map(function (x) { return '<span class="chip">' + x + '</span>'; }).join('') + '</div></div>');
